@@ -1,0 +1,326 @@
+  [1m[35m (105.8ms)[0m  [1m[35mCREATE DATABASE "finan_service_development" ENCODING = 'unicode' /*application='FinanService'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='FinanService'*/[0m
+  [1m[35m (157.8ms)[0m  [1m[35mCREATE DATABASE "finan_service_development" ENCODING = 'unicode' /*application='FinanService'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='FinanService'*/[0m
+  [1m[35m (67.7ms)[0m  [1m[35mCREATE DATABASE "finan_service_test" ENCODING = 'unicode' /*application='FinanService'*/[0m
+  [1m[35m (22.5ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='FinanService'*/[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='FinanService'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (4.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(3947347264660306920) /*application='FinanService'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (3.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (5.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='FinanService'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-06-30 03:46:15.627507', '2026-06-30 03:46:15.627509') RETURNING "key" /*application='FinanService'*/[0m
+Migrating to CreateInvoices (20260630034452)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[35m (29.4ms)[0m  [1m[35mCREATE TABLE "invoices" ("id" bigserial primary key, "customer_name" character varying NOT NULL, "amount" decimal(15,2) NOT NULL, "description" text, "status" character varying DEFAULT 'pending' NOT NULL, "paid_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='FinanService'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE INDEX "index_invoices_on_status" ON "invoices" ("status") /*application='FinanService'*/[0m
+  [1m[35m (6.1ms)[0m  [1m[35mCREATE INDEX "index_invoices_on_created_at" ON "invoices" ("created_at") /*application='FinanService'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (4.6ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260630034452') RETURNING "version" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[34mSELECT pg_advisory_unlock(3947347264660306920) /*application='FinanService'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (6.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='FinanService'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='FinanService'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='FinanService'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='FinanService'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (7.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+  [1m[36mInvoice Delete All (1.3ms)[0m  [1m[31mDELETE FROM "invoices" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (1.6ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Acme Corp', 2500.0, 'Consulting Q2 2026', 'paid', '2026-06-05 00:00:00', '2026-06-30 03:48:20.965600', '2026-06-30 03:48:20.965600') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (0.9ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Globex Industries', 8750.5, 'Software license', 'paid', '2026-06-10 00:00:00', '2026-06-30 03:48:20.970498', '2026-06-30 03:48:20.970498') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (1.0ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Initech Solutions', 999.99, 'Support contract renewal', 'paid', '2026-06-15 00:00:00', '2026-06-30 03:48:20.972726', '2026-06-30 03:48:20.972726') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (0.7ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Umbrella Ltd', 4200.0, 'Data integration setup', 'paid', '2026-06-20 00:00:00', '2026-06-30 03:48:20.974983', '2026-06-30 03:48:20.974983') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (0.8ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Wayne Enterprises', 15000.0, 'Enterprise onboarding', 'paid', '2026-06-25 00:00:00', '2026-06-30 03:48:20.976768', '2026-06-30 03:48:20.976768') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (1.2ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Acme Corp', 500.0, 'Pending service #1', 'pending', NULL, '2026-06-30 03:48:20.979219', '2026-06-30 03:48:20.979219') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (0.7ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Globex Industries', 800.0, 'Pending service #2', 'pending', NULL, '2026-06-30 03:48:20.981775', '2026-06-30 03:48:20.981775') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (11.5ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Initech Solutions', 1100.0, 'Pending service #3', 'pending', NULL, '2026-06-30 03:48:20.983607', '2026-06-30 03:48:20.983607') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (0.9ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Umbrella Ltd', 1200.0, 'Failed payment attempt #1', 'failed', NULL, '2026-06-30 03:48:20.996780', '2026-06-30 03:48:20.996780') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='FinanService'*/[0m
+  [1m[36mInvoice Create (0.8ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Wayne Enterprises', 1350.0, 'Failed payment attempt #2', 'failed', NULL, '2026-06-30 03:48:20.999008', '2026-06-30 03:48:20.999008') RETURNING "id" /*application='FinanService'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='FinanService'*/[0m
+  [1m[36mInvoice Count (10.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "invoices" /*application='FinanService'*/[0m
+  [1m[36mInvoice Count (3.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "invoices" WHERE "invoices"."status" = 'paid' /*application='FinanService'*/[0m
+  [1m[36mInvoice Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "invoices" WHERE "invoices"."status" = 'pending' /*application='FinanService'*/[0m
+  [1m[36mInvoice Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "invoices" WHERE "invoices"."status" = 'failed' /*application='FinanService'*/[0m
+  [1m[36mInvoice Count (13.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "invoices" /*application='FinanService'*/[0m
+Started GET "/up" for ::1 at 2026-06-30 10:48:42 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+Processing by Rails::HealthController#show as */*
+  Rendering html template
+  Rendered html template (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 4.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/soap/wsdl" for ::1 at 2026-06-30 10:48:53 +0700
+Processing by WsdlController#show as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/soap/wsdl" for ::1 at 2026-06-30 10:48:58 +0700
+Processing by WsdlController#show as */*
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/soap/wsdl" for ::1 at 2026-06-30 10:49:19 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (2.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+Processing by WsdlController#show as */*
+  Rendering wsdl/service.xml.erb
+  Rendered wsdl/service.xml.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 8.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 10:49:26 +0700
+  
+ArgumentError (Before process_action callback :verify_authenticity_token has not been defined):
+  
+app/controllers/soap_controller.rb:2:in '<class:SoapController>'
+app/controllers/soap_controller.rb:1:in '<compiled>'
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 10:49:45 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (3.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+  
+NoMethodError (private method 'dispatch' called for an instance of SoapController):
+  
+railties (8.1.3) lib/rails/engine/lazy_route_set.rb:96:in 'method_missing'
+actionpack (8.1.3) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.3) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.3) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.3) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.3) lib/rails/engine/lazy_route_set.rb:60:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.6) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.6) lib/rack/conditional_get.rb:44:in 'Rack::ConditionalGet#call'
+rack (3.2.6) lib/rack/head.rb:15:in 'Rack::Head#call'
+activerecord (8.1.3) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.3) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.3) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.3) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.3) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/remote_ip.rb:98:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.6) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.3) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.3) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.6) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.3) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.0.2) lib/puma/configuration.rb:305:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.0.2) lib/puma/response.rb:79:in 'block in Puma::Response#handle_request'
+puma (8.0.2) lib/puma/thread_pool.rb:434:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.0.2) lib/puma/response.rb:78:in 'Puma::Response#handle_request'
+puma (8.0.2) lib/puma/server.rb:508:in 'Puma::Server#process_client'
+puma (8.0.2) lib/puma/server.rb:263:in 'block in Puma::Server#run'
+puma (8.0.2) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 10:53:26 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (2.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+Processing by SoapController#endpoint as */*
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+  [1m[36mInvoice Create (2.4ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Test Client', 3000.0, 'Portfolio demo invoice', 'pending', NULL, '2026-06-30 03:53:26.333040', '2026-06-30 03:53:26.333040') RETURNING "id" /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+[SoapController] ActionView::MissingTemplate: Missing template soap/endpoint, application/endpoint with {locale: [:en], formats: [:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip], variants: [], handlers: [:raw, :erb, :html, :builder, :ruby]}.
+
+Searched in:
+  * "/Users/theumdenken/personal/finan-service/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actiontext-8.1.3/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionmailbox-8.1.3/app/views"
+
+/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionview-8.1.3/lib/action_view/path_set.rb:42:in 'ActionView::PathSet#find'
+/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionview-8.1.3/lib/action_view/lookup_context.rb:131:in 'ActionView::LookupContext::ViewPaths#find'
+/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionview-8.1.3/lib/action_view/renderer/template_renderer.rb:49:in 'ActionView::TemplateRenderer#determine_template'
+/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionview-8.1.3/lib/action_view/renderer/template_renderer.rb:7:in 'ActionView::TemplateRenderer#render'
+/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionview-8.1.3/lib/action_view/renderer/renderer.rb:58:in 'ActionView::Renderer#render_template_to_object'
+Completed 500 Internal Server Error in 68ms (ActiveRecord: 37.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::MissingTemplate (Missing template soap/endpoint, application/endpoint with {locale: [:en], formats: [:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip], variants: [], handlers: [:raw, :erb, :html, :builder, :ruby]}.
+
+Searched in:
+  * "/Users/theumdenken/personal/finan-service/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actiontext-8.1.3/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionmailbox-8.1.3/app/views"
+)
+Caused by: ActionView::MissingTemplate (Missing template soap/endpoint, application/endpoint with {locale: [:en], formats: [:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip], variants: [], handlers: [:raw, :erb, :html, :builder, :ruby]}.
+
+Searched in:
+  * "/Users/theumdenken/personal/finan-service/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actiontext-8.1.3/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionmailbox-8.1.3/app/views"
+)
+
+Information for: ActionView::MissingTemplate (Missing template soap/endpoint, application/endpoint with {locale: [:en], formats: [:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip], variants: [], handlers: [:raw, :erb, :html, :builder, :ruby]}.
+
+Searched in:
+  * "/Users/theumdenken/personal/finan-service/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actiontext-8.1.3/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionmailbox-8.1.3/app/views"
+):
+  
+app/controllers/soap_controller.rb:25:in 'SoapController#endpoint'
+
+Information for cause: ActionView::MissingTemplate (Missing template soap/endpoint, application/endpoint with {locale: [:en], formats: [:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip], variants: [], handlers: [:raw, :erb, :html, :builder, :ruby]}.
+
+Searched in:
+  * "/Users/theumdenken/personal/finan-service/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actiontext-8.1.3/app/views"
+  * "/Users/theumdenken/.rbenv/versions/3.4.6/lib/ruby/gems/3.4.0/gems/actionmailbox-8.1.3/app/views"
+):
+  
+app/controllers/soap_controller.rb:16:in 'SoapController#endpoint'
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 10:54:24 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+Processing by SoapController#endpoint as */*
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+  [1m[36mInvoice Create (2.3ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Test Client', 3000.0, 'Portfolio demo invoice', 'pending', NULL, '2026-06-30 03:54:24.925401', '2026-06-30 03:54:24.925401') RETURNING "id" /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+Completed 200 OK in 51ms (Views: 0.1ms | ActiveRecord: 26.0ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 10:55:01 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mInvoice Load (2.7ms)[0m  [1m[34mSELECT "invoices".* FROM "invoices" WHERE "invoices"."id" = 12 LIMIT 1 /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/check_payment_status.rb:13:in 'Soap::Operations::CheckPaymentStatus#call'
+Completed 200 OK in 12ms (Views: 0.2ms | ActiveRecord: 2.7ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 10:55:01 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mInvoice Load (3.2ms)[0m  [1m[34mSELECT "invoices".* FROM "invoices" WHERE "invoices"."id" = 1 LIMIT 1 /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/check_payment_status.rb:13:in 'Soap::Operations::CheckPaymentStatus#call'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 3.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 10:55:01 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mInvoice Sum (1.0ms)[0m  [1m[34mSELECT SUM("invoices"."amount") FROM "invoices" WHERE "invoices"."status" = 'paid' AND "invoices"."paid_at" BETWEEN '2026-06-01 00:00:00' AND '2026-06-30 23:59:59.999999' /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/consolidate_payments.rb:20:in 'Soap::Operations::ConsolidatePayments#call'
+  [1m[36mInvoice Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "invoices" WHERE "invoices"."status" = 'paid' AND "invoices"."paid_at" BETWEEN '2026-06-01 00:00:00' AND '2026-06-30 23:59:59.999999' /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/consolidate_payments.rb:21:in 'Soap::Operations::ConsolidatePayments#call'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 1.1ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 10:55:01 +0700
+Processing by SoapController#endpoint as */*
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/soap/wsdl" for ::1 at 2026-06-30 10:55:01 +0700
+Processing by WsdlController#show as */*
+  Rendering wsdl/service.xml.erb
+  Rendered wsdl/service.xml.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 5.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/ui" for ::1 at 2026-06-30 11:27:57 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (1.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='FinanService'*/[0m
+Processing by UiController#index as */*
+  Rendering ui/index.html.erb
+  Rendered ui/index.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 1.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/ui" for ::1 at 2026-06-30 11:28:05 +0700
+Processing by UiController#index as HTML
+  Rendering ui/index.html.erb
+  Rendered ui/index.html.erb (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/favicon.ico" for ::1 at 2026-06-30 11:28:05 +0700
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 11:28:28 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mInvoice Load (0.8ms)[0m  [1m[34mSELECT "invoices".* FROM "invoices" WHERE "invoices"."id" = 1 LIMIT 1 /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/check_payment_status.rb:13:in 'Soap::Operations::CheckPaymentStatus#call'
+Completed 200 OK in 38ms (Views: 0.2ms | ActiveRecord: 13.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 11:28:32 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mInvoice Sum (1.2ms)[0m  [1m[34mSELECT SUM("invoices"."amount") FROM "invoices" WHERE "invoices"."status" = 'paid' AND "invoices"."paid_at" BETWEEN '2026-06-01 00:00:00' AND '2026-06-30 23:59:59.999999' /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/consolidate_payments.rb:20:in 'Soap::Operations::ConsolidatePayments#call'
+  [1m[36mInvoice Count (1.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "invoices" WHERE "invoices"."status" = 'paid' AND "invoices"."paid_at" BETWEEN '2026-06-01 00:00:00' AND '2026-06-30 23:59:59.999999' /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/consolidate_payments.rb:21:in 'Soap::Operations::ConsolidatePayments#call'
+Completed 200 OK in 5ms (Views: 0.1ms | ActiveRecord: 2.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 11:28:33 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+  [1m[36mInvoice Create (2.7ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Acme Corp', 1500.0, 'Consulting services Q3 2026', 'pending', NULL, '2026-06-30 04:28:33.561230', '2026-06-30 04:28:33.561230') RETURNING "id" /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 3.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 11:29:09 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mTRANSACTION (1.8ms)[0m  [1m[35mBEGIN /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+  [1m[36mInvoice Create (3.7ms)[0m  [1m[32mINSERT INTO "invoices" ("customer_name", "amount", "description", "status", "paid_at", "created_at", "updated_at") VALUES ('Acme Corp', 1500.0, 'Consulting services Q3 2026', 'pending', NULL, '2026-06-30 04:29:09.819725', '2026-06-30 04:29:09.819725') RETURNING "id" /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/create_invoice.rb:13:in 'Soap::Operations::CreateInvoice#call'
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 5.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 11:29:13 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mInvoice Load (0.4ms)[0m  [1m[34mSELECT "invoices".* FROM "invoices" WHERE "invoices"."id" = 1 LIMIT 1 /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/check_payment_status.rb:13:in 'Soap::Operations::CheckPaymentStatus#call'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/soap/endpoint" for ::1 at 2026-06-30 11:29:29 +0700
+Processing by SoapController#endpoint as */*
+  [1m[36mInvoice Load (0.6ms)[0m  [1m[34mSELECT "invoices".* FROM "invoices" WHERE "invoices"."id" = 2 LIMIT 1 /*action='endpoint',application='FinanService',controller='soap'*/[0m
+  ↳ app/services/soap/operations/check_payment_status.rb:13:in 'Soap::Operations::CheckPaymentStatus#call'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/soap/wsdl" for ::1 at 2026-06-30 11:29:36 +0700
+Processing by WsdlController#show as HTML
+  Rendering wsdl/service.xml.erb
+  Rendered wsdl/service.xml.erb (Duration: 2.2ms | GC: 1.3ms)
+Completed 200 OK in 4ms (Views: 3.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.3ms)
+
+

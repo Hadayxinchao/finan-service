@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Service — SOAP Test UI</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin-top: .4rem;
+      font-size: .875rem;
+      color: #94a3b8;
+    }
+    header a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    header a:hover { text-decoration: underline; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .card h2 .badge {
+      font-size: .65rem;
+      font-weight: 600;
+      background: #0ea5e9;
+      color: #fff;
+      padding: .15rem .45rem;
+      border-radius: 4px;
+      letter-spacing: .04em;
+    }
+
+    label {
+      display: block;
+      font-size: .75rem;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-bottom: .3rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    input, textarea {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: #f1f5f9;
+      font-size: .875rem;
+      padding: .5rem .75rem;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, textarea:focus { border-color: #0ea5e9; }
+    textarea { resize: vertical; min-height: 70px; font-family: inherit; }
+
+    button {
+      width: 100%;
+      background: #0ea5e9;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: .875rem;
+      font-weight: 600;
+      padding: .6rem 1rem;
+      cursor: pointer;
+      transition: background .15s, opacity .15s;
+    }
+    button:hover { background: #0284c7; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+
+    .result {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: .75rem;
+      font-size: .78rem;
+      font-family: "SF Mono", "Fira Code", monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #94a3b8;
+      min-height: 60px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .result.ok  { border-color: #22c55e; color: #86efac; }
+    .result.err { border-color: #ef4444; color: #fca5a5; }
+    .result.loading { color: #64748b; font-style: italic; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>💸 Financial Transaction Service</h1>
+  <p>SOAP endpoint: <code>/soap/endpoint</code> &nbsp;·&nbsp; <a href="/soap/wsdl" target="_blank">WSDL</a></p>
+</header>
+
+<div class="grid">
+
+  <!-- ── CreateInvoice ───────────────────────────── -->
+  <div class="card">
+    <h2><span class="badge">SOAP</span> CreateInvoice</h2>
+
+    <div>
+      <label>Customer Name</label>
+      <input id="ci-name" type="text" value="Acme Corp" placeholder="Acme Corp">
+    </div>
+    <div>
+      <label>Amount (VND / USD)</label>
+      <input id="ci-amount" type="number" step="0.01" value="1500.00">
+    </div>
+    <div>
+      <label>Description</label>
+      <textarea id="ci-desc">Consulting services Q3 2026</textarea>
+    </div>
+
+    <button onclick="createInvoice()">Tạo hóa đơn →</button>
+    <div id="ci-result" class="result">—</div>
+  </div>
+
+  <!-- ── CheckPaymentStatus ──────────────────────── -->
+  <div class="card">
+    <h2><span class="badge">SOAP</span> CheckPaymentStatus</h2>
+
+    <div>
+      <label>Invoice ID</label>
+      <input id="cps-id" type="number" value="1">
+    </div>
+
+    <button onclick="checkStatus()">Kiểm tra trạng thái →</button>
+    <div id="cps-result" class="result">—</div>
+  </div>
+
+  <!-- ── ConsolidatePayments ─────────────────────── -->
+  <div class="card">
+    <h2><span class="badge">SOAP</span> ConsolidatePayments</h2>
+
+    <div>
+      <label>Từ ngày (from_date)</label>
+      <input id="cp-from" type="date" value="2026-06-01">
+    </div>
+    <div>
+      <label>Đến ngày (to_date)</label>
+      <input id="cp-to" type="date" value="2026-06-30">
+    </div>
+
+    <button onclick="consolidate()">Đối soát thanh toán →</button>
+    <div id="cp-result" class="result">—</div>
+  </div>
+
+  <!-- ── Raw XML console ─────────────────────────── -->
+  <div class="card">
+    <h2>🛠 Raw SOAP Console</h2>
+
+    <div>
+      <label>SOAP Envelope (XML)</label>
+      <textarea id="raw-xml" style="min-height:180px; font-family: monospace; font-size:.78rem;"><?xml version="1.0"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:fin="urn:FinancialService">
+  <soapenv:Body>
+    <fin:CheckPaymentStatus>
+      <fin:invoice_id>1</fin:invoice_id>
+    </fin:CheckPaymentStatus>
+  </soapenv:Body>
+</soapenv:Envelope></textarea>
+    </div>
+
+    <button onclick="sendRaw()">Gửi →</button>
+    <div id="raw-result" class="result">—</div>
+  </div>
+
+</div>
+
+<script>
+  const ENDPOINT = "/soap/endpoint";
+
+  async function soapCall(xml, resultId) {
+    const el = document.getElementById(resultId);
+    el.className = "result loading";
+    el.textContent = "Đang gửi...";
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/xml; charset=utf-8" },
+        body: xml,
+      });
+      const text = await res.text();
+      el.className = "result " + (res.ok ? "ok" : "err");
+      el.textContent = formatXml(text);
+    } catch (e) {
+      el.className = "result err";
+      el.textContent = "Network error: " + e.message;
+    }
+  }
+
+  function createInvoice() {
+    const name   = document.getElementById("ci-name").value.trim();
+    const amount = document.getElementById("ci-amount").value.trim();
+    const desc   = document.getElementById("ci-desc").value.trim();
+
+    const xml = `<?xml version="1.0"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:fin="urn:FinancialService">
+  <soapenv:Body>
+    <fin:CreateInvoice>
+      <fin:customer_name>${escXml(name)}</fin:customer_name>
+      <fin:amount>${escXml(amount)}</fin:amount>
+      <fin:description>${escXml(desc)}</fin:description>
+    </fin:CreateInvoice>
+  </soapenv:Body>
+</soapenv:Envelope>`;
+
+    soapCall(xml, "ci-result");
+  }
+
+  function checkStatus() {
+    const id = document.getElementById("cps-id").value.trim();
+
+    const xml = `<?xml version="1.0"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:fin="urn:FinancialService">
+  <soapenv:Body>
+    <fin:CheckPaymentStatus>
+      <fin:invoice_id>${escXml(id)}</fin:invoice_id>
+    </fin:CheckPaymentStatus>
+  </soapenv:Body>
+</soapenv:Envelope>`;
+
+    soapCall(xml, "cps-result");
+  }
+
+  function consolidate() {
+    const from = document.getElementById("cp-from").value;
+    const to   = document.getElementById("cp-to").value;
+
+    const xml = `<?xml version="1.0"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:fin="urn:FinancialService">
+  <soapenv:Body>
+    <fin:ConsolidatePayments>
+      <fin:from_date>${from}</fin:from_date>
+      <fin:to_date>${to}</fin:to_date>
+    </fin:ConsolidatePayments>
+  </soapenv:Body>
+</soapenv:Envelope>`;
+
+    soapCall(xml, "cp-result");
+  }
+
+  function sendRaw() {
+    const xml = document.getElementById("raw-xml").value;
+    soapCall(xml, "raw-result");
+  }
+
+  // Minimal XML pretty-printer (indent 2 spaces)
+  function formatXml(xml) {
+    try {
+      let indent = 0;
+      return xml
+        .replace(/>\s*</g, "><")
+        .replace(/(<\/?[^>]+>)/g, (tag) => {
+          if (tag.startsWith("</")) indent = Math.max(0, indent - 1);
+          const line = "  ".repeat(indent) + tag;
+          if (!tag.startsWith("</") && !tag.endsWith("/>") && !tag.includes("</")) indent++;
+          return line + "\n";
+        })
+        .trim();
+    } catch (_) {
+      return xml;
+    }
+  }
+
+  function escXml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+</script>
+</body>
+</html>

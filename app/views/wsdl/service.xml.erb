@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  xmlns              = "http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap         = "http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns          = "urn:FinancialService"
+  xmlns:xsd          = "http://www.w3.org/2001/XMLSchema"
+  targetNamespace    = "urn:FinancialService"
+  name               = "FinancialService">
+
+  <!-- ============================================================
+       Types
+  ============================================================ -->
+  <types>
+    <xsd:schema targetNamespace="urn:FinancialService">
+
+      <!-- CreateInvoice -->
+      <xsd:element name="CreateInvoice">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="customer_name" type="xsd:string"/>
+            <xsd:element name="amount"         type="xsd:decimal"/>
+            <xsd:element name="description"    type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateInvoiceResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="invoice_id" type="xsd:integer"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- CheckPaymentStatus -->
+      <xsd:element name="CheckPaymentStatus">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="invoice_id" type="xsd:integer"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CheckPaymentStatusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="invoice_id"    type="xsd:integer"/>
+            <xsd:element name="status"         type="xsd:string"/>
+            <xsd:element name="amount"         type="xsd:decimal"/>
+            <xsd:element name="customer_name"  type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- ConsolidatePayments -->
+      <xsd:element name="ConsolidatePayments">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="from_date" type="xsd:date"/>
+            <xsd:element name="to_date"   type="xsd:date"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConsolidatePaymentsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="total_amount"   type="xsd:decimal"/>
+            <xsd:element name="invoice_count"  type="xsd:integer"/>
+            <xsd:element name="from_date"      type="xsd:date"/>
+            <xsd:element name="to_date"        type="xsd:date"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <!-- ============================================================
+       Messages
+  ============================================================ -->
+  <message name="CreateInvoiceRequest">
+    <part name="parameters" element="tns:CreateInvoice"/>
+  </message>
+  <message name="CreateInvoiceResponse">
+    <part name="parameters" element="tns:CreateInvoiceResponse"/>
+  </message>
+
+  <message name="CheckPaymentStatusRequest">
+    <part name="parameters" element="tns:CheckPaymentStatus"/>
+  </message>
+  <message name="CheckPaymentStatusResponse">
+    <part name="parameters" element="tns:CheckPaymentStatusResponse"/>
+  </message>
+
+  <message name="ConsolidatePaymentsRequest">
+    <part name="parameters" element="tns:ConsolidatePayments"/>
+  </message>
+  <message name="ConsolidatePaymentsResponse">
+    <part name="parameters" element="tns:ConsolidatePaymentsResponse"/>
+  </message>
+
+  <!-- ============================================================
+       Port Type
+  ============================================================ -->
+  <portType name="FinancialServicePortType">
+
+    <operation name="CreateInvoice">
+      <documentation>Create a new invoice. Returns the generated invoice_id.</documentation>
+      <input  message="tns:CreateInvoiceRequest"/>
+      <output message="tns:CreateInvoiceResponse"/>
+    </operation>
+
+    <operation name="CheckPaymentStatus">
+      <documentation>Retrieve status (pending|paid|failed), amount, and customer_name for an invoice.</documentation>
+      <input  message="tns:CheckPaymentStatusRequest"/>
+      <output message="tns:CheckPaymentStatusResponse"/>
+    </operation>
+
+    <operation name="ConsolidatePayments">
+      <documentation>Sum all paid invoices within a date range (YYYY-MM-DD). Returns total_amount and invoice_count.</documentation>
+      <input  message="tns:ConsolidatePaymentsRequest"/>
+      <output message="tns:ConsolidatePaymentsResponse"/>
+    </operation>
+
+  </portType>
+
+  <!-- ============================================================
+       Binding  (document / literal)
+  ============================================================ -->
+  <binding name="FinancialServiceBinding" type="tns:FinancialServicePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+    <operation name="CreateInvoice">
+      <soap:operation soapAction="urn:FinancialService#CreateInvoice"/>
+      <input>  <soap:body use="literal"/> </input>
+      <output> <soap:body use="literal"/> </output>
+    </operation>
+
+    <operation name="CheckPaymentStatus">
+      <soap:operation soapAction="urn:FinancialService#CheckPaymentStatus"/>
+      <input>  <soap:body use="literal"/> </input>
+      <output> <soap:body use="literal"/> </output>
+    </operation>
+
+    <operation name="ConsolidatePayments">
+      <soap:operation soapAction="urn:FinancialService#ConsolidatePayments"/>
+      <input>  <soap:body use="literal"/> </input>
+      <output> <soap:body use="literal"/> </output>
+    </operation>
+
+  </binding>
+
+  <!-- ============================================================
+       Service
+  ============================================================ -->
+  <service name="FinancialService">
+    <port name="FinancialServicePort" binding="tns:FinancialServiceBinding">
+      <soap:address location="<%= request.base_url %>/soap/endpoint"/>
+    </port>
+  </service>
+
+</definitions>
